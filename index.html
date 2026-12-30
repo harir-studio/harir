@@ -15,8 +15,6 @@
   body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
     background:radial-gradient(120% 80% at 50% 42%,#101d33 0%,#05070d 70%)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #reveal{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;
-    background:url('work-1.png') center/cover no-repeat}
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y}
   #poster{position:fixed;inset:0;z-index:4;background:#05070d;transition:opacity .8s ease}
   #poster.gone{opacity:0;pointer-events:none}
@@ -27,99 +25,38 @@
   .brand{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:22px;letter-spacing:-.5px}
   nav{display:flex;gap:18px;font-size:13.5px;color:#9fb0c6}
   nav a{color:inherit;text-decoration:none}
-  main{position:relative;z-index:3}
-  #loom{height:200vh}
-  .loomhint{position:fixed;left:0;right:0;bottom:34px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;
+  main{position:relative;z-index:0;height:520vh}
+  .loomhint{position:fixed;left:0;right:0;bottom:30px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
     font-size:12.5px;color:#8fa3bd;letter-spacing:.06em;pointer-events:none;transition:opacity .5s ease}
-  .loomhint b{font-weight:600;color:#cfe3f7}
-  .loomhint i{display:block;width:1px;height:26px;background:linear-gradient(to bottom,var(--accent),transparent)}
-  section{padding:0 22px}
-  .band{background:#070a11;border-top:1px solid var(--line);padding-top:58px;padding-bottom:58px}
-  .lbl{display:flex;align-items:center;gap:14px;color:#6f7d92;font-size:12.5px;letter-spacing:.22em}
-  .lbl:after{content:"";flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:right;
-    transition:transform 1.3s cubic-bezier(.2,.75,.2,1) .12s}
-  .lbl.on:after{transform:scaleX(1)}
-  .cards{display:grid;gap:26px;margin-top:24px}
-  .card .ph{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b1220}
-  .card img{width:100%;height:100%;object-fit:cover;display:block}
-  .card h3{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:19px;margin:14px 0 2px}
-  .card p{font-size:14px;color:#8695a9;margin:0}
-  .rows{margin-top:18px}
-  .row{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .row .n{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:12.5px;color:var(--accent);width:26px;flex:0 0 26px}
-  .row .st{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:17px;flex:0 0 auto;min-width:118px}
-  .row .sd{font-size:13.5px;color:#8695a9;line-height:1.6}
-  .about p{font-size:15px;line-height:1.95;color:#b3c0d2;margin:18px 0 0;max-width:46ch}
-  footer{border-top:1px solid var(--line);padding:26px 22px 34px;display:flex;justify-content:space-between;
-    align-items:center;color:#63718a;font-size:13px;background:rgba(6,9,16,.94)}
-  footer .fb{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:16px;color:#c3cfe0}
-  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.75,.2,1),transform 1.15s cubic-bezier(.2,.75,.2,1)}
-  .reveal.on{opacity:1;transform:none}
-  .capture .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  .capture .lbl:after{transform:scaleX(1)!important;transition:none!important}
+  .loomhint i{display:block;width:1px;height:24px;background:linear-gradient(to bottom,var(--accent),transparent)}
+  .seclabel{position:fixed;top:88px;right:22px;z-index:5;font-family:"Noto Kufi Arabic",sans-serif;font-size:12.5px;
+    letter-spacing:.2em;color:#6f7d92;pointer-events:none;transition:opacity .4s ease}
   #fallback[hidden]{display:none!important}
   #fallback{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:18px;background:radial-gradient(120% 80% at 50% 42%,#101d33 0%,#05070d 70%);text-align:center;padding:0 24px}
-  #fallback .fbword{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:clamp(64px,26vw,220px);line-height:1;letter-spacing:-2px}
+  #fallback .fbword{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:clamp(64px,26vw,220px);line-height:1}
   #fallback p{font-size:15px;color:#9aa9bd;max-width:30ch;margin:0}
-  @media (min-width:820px){
-    header{padding:0 44px;height:72px}
-    section{padding:0 44px}
-    nav{gap:26px;font-size:14.5px}
-    .cards{grid-template-columns:repeat(3,1fr)}
-  }
+  @media (min-width:820px){header{padding:0 44px;height:72px}nav{gap:26px;font-size:14.5px}.seclabel{right:44px}}
 </style>
 </head>
 <body>
-<div id="reveal"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="poster"></div>
-
-<header>
-  <div class="brand">حرير</div>
-  <nav><a href="#works">أعمال</a><a href="#services">خدمات</a><a href="#about">عن</a><a href="#contact">تواصل</a></nav>
-</header>
-
-<main>
-  <section id="loom" aria-label="حرير">
-    <h1 class="sr">حرير — استوديو ويب ثلاثي الأبعاد</h1>
-  </section>
-
-  <section class="band" id="works">
-    <div class="lbl reveal">أعمال</div>
-    <div class="cards">
-      <div class="card reveal"><div class="ph"><img src="work-1.png" alt=""></div><h3>معرض نور</h3><p>تجربة معرض رقمي</p></div>
-      <div class="card reveal"><div class="ph"><img src="work-3.png" alt="" style="object-position:center 22%"></div><h3>دار القلم</h3><p>موقع دار نشر</p></div>
-      <div class="card reveal"><div class="ph"><img src="work-2.png" alt="" style="object-position:center 40%"></div><h3>متحف ٣٦٠</h3><p>جولة ثلاثية الأبعاد</p></div>
-    </div>
-  </section>
-
-  <section class="band" id="services">
-    <div class="lbl reveal">خدمات</div>
-    <div class="rows">
-      <div class="row reveal"><div class="n">٠١</div><div class="st">تصميم التجربة</div><div class="sd">بنرسم رحلة الزائر قبل أول سطر كود.</div></div>
-      <div class="row reveal"><div class="n">٠٢</div><div class="st">بناء الويب 3D</div><div class="sd">مجسمات وحركة بتشتغل جوه المتصفح.</div></div>
-      <div class="row reveal"><div class="n">٠٣</div><div class="st">الأداء</div><div class="sd">بنخفّف الحمل لحد ما الصفحة تفتح بسرعة.</div></div>
-    </div>
-  </section>
-
-  <section class="band about" id="about">
-    <div class="lbl reveal">عن حرير</div>
-    <p class="reveal">استوديو مصري بيهتم بالتفاصيل الصغيرة: الحرف، الحركة، والسرعة. بنبني كل صفحة كأنها قطعة واحدة.</p>
-  </section>
-
-  <footer id="contact">
-    <div class="fb">حرير</div>
-    <div>© ٢٠٢٦</div>
-    <div>القاهرة</div>
-  </footer>
-</main>
-
+<div class="seclabel" id="seclabel"></div>
 <div id="fallback" hidden>
   <div class="fbword">حرير</div>
   <p>استوديو مصري بيشتغل على الشكل والحركة والكود.</p>
 </div>
-<div class="loomhint" id="hint"><b>اسحب الخيط</b><i></i></div>
+
+<header>
+  <div class="brand">حرير</div>
+  <nav><a href="#works" data-jump="0.34">أعمال</a><a href="#services" data-jump="0.60">خدمات</a><a href="#about" data-jump="0.84">عن</a><a href="#contact" data-jump="0.99">تواصل</a></nav>
+</header>
+
+<main>
+  <h1 class="sr">حرير — استوديو ويب ثلاثي الأبعاد. أعمال، خدمات، عن الاستوديو.</h1>
+</main>
+<div class="loomhint" id="hint">اسحب الخيط<i></i></div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}
@@ -132,47 +69,51 @@ const CAPTURE=qs.has('capture');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const MOBILE=matchMedia('(max-width:720px)').matches;
+const PORTRAIT=innerWidth/innerHeight<1;
 
 const canvas=document.getElementById('gl');
 const poster=document.getElementById('poster');
 const headerEl=document.querySelector('header');
 const hintEl=document.getElementById('hint');
-const revealEl=document.getElementById('reveal');
-const loom=document.getElementById('loom');
-const MOBILE=matchMedia('(max-width:720px)').matches;
+const seclabel=document.getElementById('seclabel');
 
-let renderer,scene,camera,mesh,uniforms,ready=false,openT=0;
-let pull=0,pullTarget=0,pullRow=-1,dragging=false,dragStart=null,spring=0;
-let lp=0;
+let renderer,scene,camera,ready=false,idle=0;
+let fabric,matUniforms={},panels=[],strands=[],coil,seam,word,worksGroup,strandsGroup,aboutGroup,seamGroup;
+let pull=0,pullTarget=0,pullRow=-1,dragging=false,dragStart=null,spring=0,openT=0;
+let p=0,lastT=performance.now(),ftAcc=0,ftN=0,degrade=0;
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cv(w,h,draw){
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'); draw(x,w,h);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  t.userData={aspect:h/w};
+  return t;
+}
+function coverDraw(x,w,h,img){
+  img=img&&img.image?img.image:img;
+  if(!img||!img.width) { x.fillStyle='#0b1220'; x.fillRect(0,0,w,h); return; }
+  const s=Math.max(w/img.width,h/img.height);
+  const dw=img.width*s, dh=img.height*s;
+  x.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+}
 
 function makeMask(){
   const w=MOBILE?900:1400;
   const h=Math.round(w*(innerHeight/innerWidth));
-  const c=document.createElement('canvas'); c.width=w; c.height=h;
-  const x=c.getContext('2d');
-  x.fillStyle='#000'; x.fillRect(0,0,w,h);
-  x.fillStyle='#fff';
-  x.textAlign='center'; x.textBaseline='middle';
-  const probe=600;
-  x.font='900 '+probe+'px "Noto Kufi Arabic", sans-serif';
-  const w0=x.measureText('حرير').width||1;
-  const size=Math.round(probe*(w*1.02)/w0);
-  x.font='900 '+size+'px "Noto Kufi Arabic", sans-serif';
-  x.fillText('حرير', w/2, h*0.46);
-  const tex=new THREE.CanvasTexture(c);
-  tex.minFilter=THREE.LinearFilter; tex.magFilter=THREE.LinearFilter;
-  tex.generateMipmaps=false;
-  return tex;
+  return cv(w,h,(x)=>{
+    x.fillStyle='#000'; x.fillRect(0,0,w,h);
+    x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle';
+    const probe=600; x.font='900 '+probe+'px "Noto Kufi Arabic", sans-serif';
+    const w0=x.measureText('حرير').width||1;
+    const size=Math.round(probe*(w*0.86)/w0);
+    x.font='900 '+size+'px "Noto Kufi Arabic", sans-serif';
+    x.fillText('حرير', w/2, h*0.46);
+  });
 }
 
-function build(){
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-  renderer.setSize(innerWidth,innerHeight,false);
-  renderer.setClearColor(0x000000,0);
-  scene=new THREE.Scene();
-  camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-
+function buildFabric(){
   const rows=MOBILE?96:140;
   const base=new THREE.PlaneGeometry(1,1,MOBILE?160:256,1);
   const geo=new THREE.InstancedBufferGeometry();
@@ -183,19 +124,12 @@ function build(){
   for(let i=0;i<rows;i++) aRow[i]=i;
   geo.setAttribute('aRow',new THREE.InstancedBufferAttribute(aRow,1));
   geo.instanceCount=rows;
-
-  uniforms={
-    uMask:{value:makeMask()},
-    uRows:{value:rows},
-    uPull:{value:0},
-    uPullRow:{value:rows*0.5},
-    uSweep:{value:0},
-    uOpen:{value:0},
-    uTime:{value:0}
+  matUniforms={
+    uMask:{value:makeMask()},uRows:{value:rows},uPull:{value:0},uPullRow:{value:rows*0.5},
+    uSweep:{value:0},uOpen:{value:0},uTime:{value:0},uFade:{value:1}
   };
-
   const mat=new THREE.ShaderMaterial({
-    uniforms,transparent:true,depthWrite:false,
+    uniforms:matUniforms,transparent:true,depthWrite:false,
     vertexShader:`
       attribute float aRow;
       uniform float uRows,uPull,uPullRow,uOpen;
@@ -207,14 +141,13 @@ function build(){
         float hit=1.0-step(0.5,abs(d));
         float near=exp(-d*d/28.0);
         float shift=uPull*mix(0.20*near,1.0,hit);
-        vMask=vec2(u-shift,v);
-        vRow=aRow; vNear=near;
+        vMask=vec2(u-shift,v); vRow=aRow; vNear=near;
         float openShift=uOpen*((aRow-uRows*0.5)/uRows)*1.55;
-        vec2 p=vec2(u*2.0-1.0,(v+openShift)*2.0-1.0);
-        gl_Position=vec4(p,0.0,1.0);
+        vec2 q=vec2(u*2.0-1.0,(v+openShift)*2.0-1.0);
+        gl_Position=vec4(q,0.0,1.0);
       }`,
     fragmentShader:`
-      uniform sampler2D uMask; uniform float uSweep,uPull,uOpen;
+      uniform sampler2D uMask; uniform float uSweep,uPull,uOpen,uFade;
       varying vec2 vMask; varying float vRow; varying float vNear;
       void main(){
         if(vMask.x<0.0||vMask.x>1.0||vMask.y<0.0||vMask.y>1.0) discard;
@@ -222,138 +155,291 @@ function build(){
         vec3 letter=vec3(0.90,0.945,1.0);
         vec3 ground=vec3(0.075,0.105,0.155);
         vec3 col=mix(ground,letter,smoothstep(0.34,0.62,m));
+        float weave=0.5+0.5*sin(vRow*6.2831);
+        col*=0.90+0.10*weave;
+        col+=vec3(0.06,0.09,0.14)*pow(1.0-abs(vMask.y-0.34)*2.4,2.0);
         float hi=pow(0.5+0.5*sin(vMask.x*26.0+vRow*0.35),3.0);
         col+=hi*0.035*vec3(0.55,0.75,1.0)*(0.3+m);
         float sweep=exp(-pow((vMask.x-uSweep)*5.2,2.0));
         col+=sweep*0.17*mix(vec3(0.32,0.62,1.0),vec3(1.0,0.88,0.74),vMask.y);
         col+=vNear*uPull*0.30;
-        gl_FragColor=vec4(col,1.0-uOpen);
+        gl_FragColor=vec4(col,(1.0-uOpen)*uFade);
       }`
   });
-  mesh=new THREE.Mesh(geo,mat);
-  mesh.frustumCulled=false;
-  scene.add(mesh);
-  ready=true;
-  poster.classList.add('gone');
+  fabric=new THREE.Mesh(geo,mat);
+  fabric.frustumCulled=false;
+  fabric.position.z=-7.5;
+  fabric.renderOrder=3;
+  camera.add(fabric);
 }
 
-function readLoom(){
-  const max=Math.max(1,loom.offsetHeight-innerHeight);
-  lp=clamp(window.scrollY/max,0,1);
+function fitFabric(){
+  if(!fabric) return;
+  const vFov=camera.fov*Math.PI/180;
+  const h=2*Math.tan(vFov/2)*Math.abs(fabric.position.z);
+  const w=h*camera.aspect;
+  fabric.scale.set(h*camera.aspect,h,1);
+}
+
+function buildWorks(tex1,tex2,tex3){
+  const g=new THREE.Group(); g.position.set(0,0,-13); scene.add(g); worksGroup=g;
+  const data=PORTRAIT?[
+    {t:tex1,rot:0.05,x:0,y:2.05,s:1.0},
+    {t:tex2,rot:0.0,x:0,y:0,s:1.0},
+    {t:tex3,rot:-0.05,x:0,y:-2.05,s:1.0}
+  ]:[
+    {t:tex1,rot:-0.34,x:-2.9,y:0.35,s:0.92},
+    {t:tex2,rot:0.0,x:0,y:-0.05,s:1.0},
+    {t:tex3,rot:0.34,x:2.9,y:0.35,s:0.92}
+  ];
+  data.forEach((d,i)=>{
+    const geo=new THREE.PlaneGeometry(PORTRAIT?2.15:3.1,PORTRAIT?1.35:1.95,60,34);
+    const m=new THREE.MeshStandardMaterial({map:d.t,roughness:0.55,metalness:0.05,
+      side:THREE.DoubleSide,transparent:true});
+    m.onBeforeCompile=(sh)=>{
+      sh.uniforms.uTime={value:0};
+      m.userData.sh=sh;
+      sh.vertexShader='uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`
+        vec3 transformed=vec3(position);
+        float w1=sin(position.x*1.4+uTime*0.9)*0.10;
+        float w2=sin(position.y*2.1+uTime*0.6)*0.06;
+        transformed.z+=w1+w2;
+        transformed.x+=sin(position.y*1.3+uTime*0.5)*0.05;
+      `);
+    };
+    const mesh=new THREE.Mesh(geo,m);
+    mesh.position.set(d.x,d.y,0);
+    mesh.rotation.y=d.rot;
+    mesh.scale.setScalar(d.s);
+    mesh.userData.base=d;
+    g.add(mesh); panels.push(mesh);
+  });
+  return g;
+}
+
+function buildStrands(tex){
+  const g=new THREE.Group(); g.position.set(0,0,-26); scene.add(g); strandsGroup=g;
+  const mat=new THREE.MeshStandardMaterial({color:0xdfe9f8,roughness:0.32,metalness:0.25});
+  const spots=PORTRAIT?[[-0.5,1.6],[0,0],[0.5,-1.6]]:[[-3.2,0.9],[0,-0.1],[3.2,0.9]];
+  spots.forEach((s,i)=>{
+    const pts=[];
+    for(let k=0;k<=40;k++){
+      const t=k/40;
+      pts.push(new THREE.Vector3(
+        lerp(PORTRAIT?-4:-7,PORTRAIT?4:7,t),
+        s[1]+Math.sin(t*Math.PI*2+i)*0.55+Math.sin(t*9+i)*0.12,
+        Math.sin(t*Math.PI*1.4+i*1.1)*0.7
+      ));
+    }
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,90,0.035,7,false),mat);
+    g.add(tube);
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(PORTRAIT?1.5:1.7,PORTRAIT?0.75:0.85),
+      new THREE.MeshBasicMaterial({map:tex[i],transparent:true,depthWrite:false}));
+    label.position.set(PORTRAIT?s[0]*0.4:s[0]*0.62,s[1]+(PORTRAIT?0.55:0.75),0.3);
+    g.add(label); strands.push(label);
+  });
+  return g;
+}
+
+function buildAbout(tex){
+  const g=new THREE.Group(); g.position.set(0,0,-39); scene.add(g); aboutGroup=g;
+  const mat=new THREE.MeshStandardMaterial({color:0xe8f0fb,roughness:0.28,metalness:0.3});
+  const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.75,0.055,320,10,2,3),mat);
+  if(PORTRAIT){ knot.position.set(0,1.35,0); knot.scale.setScalar(0.78); } else knot.position.set(-2.6,0,0);
+  g.add(knot); coil=knot;
+  const txt=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.3),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+  if(PORTRAIT){ txt.position.set(0,-1.35,0.2); txt.scale.set(0.82,0.82,1);} else txt.position.set(2.6,0.1,0.2);
+  g.add(txt);
+  return g;
+}
+
+function buildSeam(tex){
+  const g=new THREE.Group(); g.position.set(0,0,-50); scene.add(g); seamGroup=g;
+  const mat=new THREE.MeshStandardMaterial({color:0xdfe9f8,roughness:0.35,metalness:0.2});
+  for(let i=0;i<7;i++){
+    const pts=[];
+    for(let k=0;k<=30;k++){
+      const t=k/30;
+      pts.push(new THREE.Vector3(lerp(-6,6,t),Math.sin(t*Math.PI*2+i*0.9)*0.35,Math.sin(t*Math.PI+i)*0.4));
+    }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),50,0.02,6,false),mat));
+  }
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(5,1.6),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+  t.position.set(0,0.9,0.4);
+  g.add(t);
+  seam=g;
+  return g;
+}
+
+function cameraAt(v){
+  // section stops: hero 0 → works -8 → services -20 → about -33 → seam -44
+  const W=PORTRAIT?-5.6:-6.2, W2=PORTRAIT?-6.4:-7.2;
+  const segs=[[0,0.18,0,0],[0.18,0.34,0,W],[0.34,0.50,W,W2],[0.50,0.62,W2,-18.4],
+              [0.62,0.76,-18.4,-19.4],[0.76,0.88,-19.4,-31.4],[0.88,0.97,-31.4,-32.4],[0.97,1,-32.4,-42]];
+  let z=0;
+  for(const s of segs){ if(v>=s[0]) z=lerp(s[2],s[3],smooth(s[0],s[1],v)); }
+  const driftX=Math.sin(v*Math.PI*1.6)*0.55;
+  const driftY=Math.sin(v*Math.PI*2.2)*0.35;
+  camera.position.set(driftX,driftY,z);
+  camera.lookAt(Math.sin(v*Math.PI*1.1)*0.6,driftY*0.6,z-10);
 }
 
 function apply(){
   if(!ready) return;
-  const push=smooth(0.30,0.72,lp);
-  const openScroll=smooth(0.74,0.97,lp);
-  openT=Math.max(openT*0.92,openScroll);
-  uniforms.uSweep.value=REDUCE?0.45:smooth(0.0,0.34,lp);
-  uniforms.uOpen.value=Math.max(openT,pull>0.90?(pull-0.90)/0.10:0);
-  uniforms.uPull.value=pull;
-  if(pullRow>=0) uniforms.uPullRow.value=pullRow;
-  const s=1+push*0.75;
-  mesh.scale.set(s,s,1);
-  mesh.position.y=-push*0.18;
-  const ro=clamp((uniforms.uOpen.value-0.12)/0.62,0,1);
-  revealEl.style.opacity=String(ro);
-  revealEl.style.transform='scale('+(1.08-ro*0.08).toFixed(4)+') translateY('+((1-ro)*1.5).toFixed(2)+'%)';
-  hintEl.style.opacity=String(clamp(1-lp*3,0,1)*(pull>0.02?0:1));
+  const fabFade=1-smooth(0.10,0.24,p);
+  matUniforms.uFade.value=fabFade;
+  fabric.visible=fabFade>0.01;
+  matUniforms.uSweep.value=REDUCE?0.45:smooth(0.0,0.16,p);
+  matUniforms.uPull.value=pull;
+  if(pullRow>=0) matUniforms.uPullRow.value=pullRow;
+  const openFromPull=pull>0.90?(pull-0.90)/0.10:0;
+  openT=Math.max(openT*0.93,openFromPull);
+  matUniforms.uOpen.value=openT;
+  cameraAt(p);
+  const cz=camera.position.z;
+  const gate=(gr,z0)=>{ if(gr) gr.visible=Math.abs(cz-z0)<11; };
+  gate(worksGroup,-13); gate(strandsGroup,-26); gate(aboutGroup,-39); gate(seamGroup,-50);
+  hintEl.style.opacity=String(clamp(1-p*8,0,1));
   headerEl.classList.toggle('small',window.scrollY>40);
+  const labels=[[0.30,'أعمال'],[0.56,'خدمات'],[0.80,'عن حرير'],[0.97,'تواصل']];
+  let lbl=''; for(const l of labels) if(p>=l[0]-0.06) lbl=l[1];
+  seclabel.textContent=lbl;
 }
 
-let lastT=performance.now();
 function loop(){
   requestAnimationFrame(loop);
   if(!ready) return;
-  const nowT=performance.now(); watchFrame(nowT-lastT); lastT=nowT;
-  if(!REDUCE) uniforms.uTime.value+=0.016;
-  if(!dragging){
-    if(spring>0){ pull+=(pullTarget-pull)*0.22; if(Math.abs(pullTarget-pull)<0.004){pull=pullTarget;spring=0;} }
-    else pull+=(pullTarget-pull)*0.18;
-  }
-  readLoom(); apply();
+  const now=performance.now(); const dt=now-lastT; lastT=now;
+  ftAcc+=dt; ftN++;
+  if(ftN>=45){ const avg=ftAcc/ftN; ftAcc=0; ftN=0;
+    if(avg>19 && degrade<2){ degrade++; if(degrade===1) renderer.setPixelRatio(1.0); else { renderer.setPixelRatio(0.85);} } }
+  if(!REDUCE) idle+=0.0016;
+  if(!dragging){ pull+=(pullTarget-pull)*(spring?0.22:0.16); if(spring&&Math.abs(pullTarget-pull)<0.004){pull=pullTarget;spring=0;} }
+  if(matUniforms.uTime) matUniforms.uTime.value=now*0.001;
+  for(const pl of panels){ if(pl.material.userData.sh) pl.material.userData.sh.uniforms.uTime.value=now*0.001; }
+  for(const pl of panels) pl.position.y=pl.userData.base.y+Math.sin(now*0.0006+pl.userData.base.x)*0.06;
+  if(coil) coil.rotation.set(idle*2.2,idle*3.1,0);
+  apply();
   renderer.render(scene,camera);
 }
 
-// ---- pull interaction ----
-function rowFromY(y){ return clamp((1-y/innerHeight)*uniforms.uRows.value,0,uniforms.uRows.value-1); }
+function rowFromY(y){ return clamp((1-y/innerHeight)*matUniforms.uRows.value,0,matUniforms.uRows.value-1); }
 window.addEventListener('pointerdown',(e)=>{
   if(e.target.closest('a,button,nav,header')) return;
-  if(window.scrollY>innerHeight*1.2) return;
-  dragging=true; dragStart={x:e.clientX,y:e.clientY};
-  pullRow=rowFromY(e.clientY);
+  if(p>0.22) return;
+  dragging=true; dragStart={x:e.clientX,y:e.clientY}; pullRow=rowFromY(e.clientY);
 });
 window.addEventListener('pointermove',(e)=>{
   if(!dragging||!dragStart) return;
-  const dx=Math.abs(e.clientX-dragStart.x);
-  const dy=Math.abs(e.clientY-dragStart.y);
-  pull=clamp(dx/(innerWidth*1.05),0,1);
-  pullRow=rowFromY(dragStart.y)*(1-clamp(dy/(innerHeight*0.4),0,1)*0.15);
+  pull=clamp(Math.abs(e.clientX-dragStart.x)/(innerWidth*1.05),0,1);
+  pullRow=rowFromY(dragStart.y);
 });
-function endDrag(){
-  if(!dragging) return;
-  dragging=false;
-  if(pull<0.72){ pullTarget=0; spring=1; }
-  else { pullTarget=1; spring=0; }
-  dragStart=null;
-}
+function endDrag(){ if(!dragging) return; dragging=false;
+  if(pull<0.72){ pullTarget=0; spring=1; } else { pullTarget=1; spring=0; }
+  dragStart=null; }
 window.addEventListener('pointerup',endDrag);
 window.addEventListener('pointercancel',endDrag);
 
-window.addEventListener('resize',()=>{
-  if(!ready) return;
-  renderer.setSize(innerWidth,innerHeight,false);
-  uniforms.uMask.value.dispose();
-  uniforms.uMask.value=makeMask();
-  apply();
-});
+function readScroll(){
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  p=clamp(window.scrollY/max,0,1);
+}
+window.addEventListener('scroll',readScroll,{passive:true});
+window.addEventListener('resize',()=>{ if(!ready) return;
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight,false); fitFabric(); apply(); });
 
-function showFallback(){
-  poster.classList.add('gone');
-  canvas.style.display='none';
-  hintEl.style.display='none';
-  document.getElementById('fallback').hidden=false;
-}
-const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ftAcc=0,ftN=0,degrade=0;
-function watchFrame(dt){
-  ftAcc+=dt; ftN++;
-  if(ftN<45) return;
-  const avg=ftAcc/ftN; ftAcc=0; ftN=0;
-  if(avg>18 && degrade<2){
-    degrade++;
-    if(degrade===1) renderer.setPixelRatio(1.0);
-    else if(uniforms){ uniforms.uRows.value=Math.round(uniforms.uRows.value*0.65); }
-  }
-}
+function showFallback(){ poster.classList.add('gone'); canvas.style.display='none'; hintEl.style.display='none';
+  document.getElementById('fallback').hidden=false; }
 
 async function start(){
   if(!window.WebGLRenderingContext){ showFallback(); return; }
-  try{ await document.fonts.load('900 400px "Noto Kufi Arabic"'); await document.fonts.ready; }catch(e){}
-  try{ build(); }catch(err){ showFallback(); return; }
-  readLoom(); apply(); renderer.render(scene,camera); loop();
+  try{
+    await Promise.all([document.fonts.load('900 200px "Noto Kufi Arabic"'),
+                       document.fonts.load('700 40px "Noto Kufi Arabic"'),
+                       document.fonts.load('400 40px "Noto Sans Arabic"')]);
+    if(document.fonts.ready) await document.fonts.ready;
+  }catch(e){}
+  renderer=new THREE.WebGLRenderer({canvas,antialias:!MOBILE,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+  renderer.setSize(innerWidth,innerHeight,false);
+  renderer.setClearColor(0x05070d,1);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,120);
+  scene.add(camera);
+  const key=new THREE.DirectionalLight(0xffffff,2.6); key.position.set(3,4,6); scene.add(key);
+  const rim=new THREE.DirectionalLight(0x6cc6ff,1.6); rim.position.set(-4,-2,3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x22334a,1.1));
+  scene.fog=new THREE.FogExp2(0x05070d,0.030);
+
+  buildFabric(); fitFabric();
+  const loader=new THREE.TextureLoader();
+  const imgs=await Promise.all(['work-1.png','work-2.png','work-3.png'].map(u=>loader.loadAsync(u)));
+  const mkPanel=(img,title,sub)=>cv(1024,640,(x,w,h)=>{
+    coverDraw(x,w,h,img);
+    const gr=x.createLinearGradient(0,h*0.35,0,h);
+    gr.addColorStop(0,'rgba(5,7,13,0)'); gr.addColorStop(1,'rgba(5,7,13,.92)');
+    x.fillStyle=gr; x.fillRect(0,0,w,h);
+    x.fillStyle='#f4f7fc'; x.textAlign='right'; x.textBaseline='alphabetic';
+    x.font='700 66px "Noto Kufi Arabic", sans-serif'; x.fillText(title,w-56,h-96);
+    x.fillStyle='#9fb2c9'; x.font='400 34px "Noto Sans Arabic", sans-serif'; x.fillText(sub,w-56,h-44);
+  });
+  buildWorks(mkPanel(imgs[0],'معرض نور','تجربة معرض رقمي'),
+             mkPanel(imgs[1],'دار القلم','موقع دار نشر'),
+             mkPanel(imgs[2],'متحف ٣٦٠','جولة ثلاثية الأبعاد'));
+  const svc=['٠١','٠٢','٠٣'].map((n,i)=>{
+    const titles=['تصميم التجربة','بناء الويب 3D','الأداء'];
+    const subs=['بنرسم رحلة الزائر قبل أول سطر كود.','مجسمات وحركة بتشتغل جوه المتصفح.','بنخفّف الحمل لحد ما الصفحة تفتح بسرعة.'];
+    return cv(768,384,(x,w,h)=>{
+      x.clearRect(0,0,w,h);
+      x.fillStyle='#63c8ff'; x.textAlign='right'; x.font='700 40px "Noto Kufi Arabic", sans-serif';
+      x.fillText(n,w-28,74);
+      x.fillStyle='#f2f6fc'; x.font='700 62px "Noto Kufi Arabic", sans-serif'; x.fillText(titles[i],w-28,158);
+      x.fillStyle='#9fb2c9'; x.font='400 34px "Noto Sans Arabic", sans-serif'; x.fillText(subs[i],w-28,222);
+    });
+  });
+  buildStrands(svc);
+  buildAbout(cv(1024,512,(x,w,h)=>{
+    x.clearRect(0,0,w,h);
+    x.fillStyle='#6f7d92'; x.textAlign='right'; x.font='400 30px "Noto Sans Arabic", sans-serif';
+    x.fillText('عن حرير',w-30,64);
+    x.fillStyle='#e9eff8'; x.font='400 44px "Noto Sans Arabic", sans-serif';
+    x.fillText('استوديو مصري بيهتم بالتفاصيل الصغيرة:',w-30,150);
+    x.fillText('الحرف، الحركة، والسرعة.',w-30,214);
+    x.fillText('بنبني كل صفحة كأنها قطعة واحدة.',w-30,278);
+  }));
+  buildSeam(cv(1024,320,(x,w,h)=>{
+    x.clearRect(0,0,w,h);
+    x.fillStyle='#f2f6fc'; x.textAlign='center'; x.textBaseline='middle';
+    x.font='900 150px "Noto Kufi Arabic", sans-serif'; x.fillText('حرير',w/2,h/2-14);
+    x.fillStyle='#7d8ea6'; x.font='400 30px "Noto Sans Arabic", sans-serif';
+    x.fillText('القاهرة · © ٢٠٢٦ · hello@harir.studio',w/2,h-34);
+  }));
+
+  readScroll(); apply(); renderer.render(scene,camera);
+  ready=true; poster.classList.add('gone'); loop();
 }
+
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',(e)=>{
+  e.preventDefault();
+  const t=parseFloat(a.dataset.jump||'0');
+  const max=document.documentElement.scrollHeight-innerHeight;
+  window.scrollTo({top:Math.round(max*t),behavior:REDUCE?'auto':'smooth'});
+}));
+
 if(CAPTURE){document.documentElement.classList.add('capture');document.body.classList.add('capture');start();}
 else if('requestIdleCallback' in window){requestIdleCallback(start,{timeout:1200});}
 else setTimeout(start,120);
 
-const io=new IntersectionObserver((es)=>{for(const e of es) if(e.isIntersecting) e.target.classList.add('on');},{threshold:0.22});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
 window.__page={
   isReady:()=>ready,
-  setScroll(v){
-    const max=document.documentElement.scrollHeight-innerHeight;
-    window.scrollTo(0,Math.round(max*clamp(v,0,1)));
-    readLoom(); openT=smooth(0.74,0.97,lp); apply();
-    if(ready) renderer.render(scene,camera);
-  },
-  setPull(v,row){
-    pull=clamp(v,0,1); pullTarget=pull;
-    if(row!=null) pullRow=row;
-    apply(); if(ready) renderer.render(scene,camera);
-  },
-  revealAll(){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));}
+  setScroll(v){ const max=document.documentElement.scrollHeight-innerHeight;
+    window.scrollTo(0,Math.round(max*clamp(v,0,1))); p=clamp(v,0,1); apply(); if(ready) renderer.render(scene,camera); },
+  setPull(v,row){ pull=clamp(v,0,1); pullTarget=pull; if(row!=null) pullRow=row; apply(); if(ready) renderer.render(scene,camera); },
+  revealAll(){}
 };
 </script>
 </body>
