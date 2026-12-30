@@ -248,7 +248,7 @@ function apply(){
   const openScroll=smooth(0.74,0.97,lp);
   openT=Math.max(openT*0.92,openScroll);
   uniforms.uSweep.value=REDUCE?0.45:smooth(0.0,0.34,lp);
-  uniforms.uOpen.value=Math.max(openT,pull>0.85?(pull-0.85)/0.15:0);
+  uniforms.uOpen.value=Math.max(openT,pull>0.90?(pull-0.90)/0.10:0);
   uniforms.uPull.value=pull;
   if(pullRow>=0) uniforms.uPullRow.value=pullRow;
   const s=1+push*0.75;
@@ -277,28 +277,28 @@ function loop(){
 
 // ---- pull interaction ----
 function rowFromY(y){ return clamp((1-y/innerHeight)*uniforms.uRows.value,0,uniforms.uRows.value-1); }
-canvas.addEventListener('pointerdown',(e)=>{
+window.addEventListener('pointerdown',(e)=>{
+  if(e.target.closest('a,button,nav,header')) return;
+  if(window.scrollY>innerHeight*1.2) return;
   dragging=true; dragStart={x:e.clientX,y:e.clientY};
   pullRow=rowFromY(e.clientY);
-  canvas.setPointerCapture?.(e.pointerId);
 });
-canvas.addEventListener('pointermove',(e)=>{
+window.addEventListener('pointermove',(e)=>{
   if(!dragging||!dragStart) return;
   const dx=Math.abs(e.clientX-dragStart.x);
   const dy=Math.abs(e.clientY-dragStart.y);
-  pull=clamp(Math.max(dx/dragStart.x,0)*0.0+dx/(innerWidth*0.55),0,1);
+  pull=clamp(dx/(innerWidth*1.05),0,1);
   pullRow=rowFromY(dragStart.y)*(1-clamp(dy/(innerHeight*0.4),0,1)*0.15);
 });
 function endDrag(){
   if(!dragging) return;
   dragging=false;
-  if(pull<0.30){ pullTarget=0; spring=1; }
+  if(pull<0.72){ pullTarget=0; spring=1; }
   else { pullTarget=1; spring=0; }
   dragStart=null;
 }
-canvas.addEventListener('pointerup',endDrag);
-canvas.addEventListener('pointercancel',endDrag);
-canvas.addEventListener('pointerleave',endDrag);
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
 
 window.addEventListener('resize',()=>{
   if(!ready) return;
