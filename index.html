@@ -262,13 +262,13 @@ function buildSeam(tex){
     const pts=[];
     for(let k=0;k<=30;k++){
       const t=k/30;
-      pts.push(new THREE.Vector3(lerp(-6,6,t),Math.sin(t*Math.PI*2+i*0.9)*0.35,Math.sin(t*Math.PI+i)*0.4));
+      pts.push(new THREE.Vector3(lerp(-6,6,t),-0.45+Math.sin(t*Math.PI*2+i*0.9)*0.35,Math.sin(t*Math.PI+i)*0.4));
     }
     g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),50,0.02,6,false),mat));
   }
   const t=new THREE.Mesh(new THREE.PlaneGeometry(5,1.6),
     new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
-  t.position.set(0,0.9,0.4);
+  t.position.set(0,1.55,0.6); t.scale.set(1.05,1.05,1);
   g.add(t);
   seam=g;
   return g;
