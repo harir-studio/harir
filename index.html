@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>حرير — استوديو ويب ثلاثي الأبعاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&family=Noto+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#05070d;--ink:#f2f5fb;--dim:#9aa9bd;--line:rgba(255,255,255,.10);--accent:#63c8ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:radial-gradient(120% 80% at 50% 42%,#101d33 0%,#05070d 70%)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #reveal{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;
+    background:url('work-1.png') center/cover no-repeat}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y}
+  #poster{position:fixed;inset:0;z-index:4;background:#05070d;transition:opacity .8s ease}
+  #poster.gone{opacity:0;pointer-events:none}
+  header{position:fixed;top:0;left:0;right:0;z-index:6;height:64px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;border-bottom:1px solid var(--line);background:rgba(5,7,13,.42);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:height .45s cubic-bezier(.2,.75,.2,1),background .45s ease}
+  header.small{height:52px;background:rgba(5,7,13,.86)}
+  .brand{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:22px;letter-spacing:-.5px}
+  nav{display:flex;gap:18px;font-size:13.5px;color:#9fb0c6}
+  nav a{color:inherit;text-decoration:none}
+  main{position:relative;z-index:3}
+  #loom{height:200vh}
+  .loomhint{position:fixed;left:0;right:0;bottom:34px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:12.5px;color:#8fa3bd;letter-spacing:.06em;pointer-events:none;transition:opacity .5s ease}
+  .loomhint b{font-weight:600;color:#cfe3f7}
+  .loomhint i{display:block;width:1px;height:26px;background:linear-gradient(to bottom,var(--accent),transparent)}
+  section{padding:0 22px}
+  .band{background:#070a11;border-top:1px solid var(--line);padding-top:58px;padding-bottom:58px}
+  .lbl{display:flex;align-items:center;gap:14px;color:#6f7d92;font-size:12.5px;letter-spacing:.22em}
+  .lbl:after{content:"";flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:right;
+    transition:transform 1.3s cubic-bezier(.2,.75,.2,1) .12s}
+  .lbl.on:after{transform:scaleX(1)}
+  .cards{display:grid;gap:26px;margin-top:24px}
+  .card .ph{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b1220}
+  .card img{width:100%;height:100%;object-fit:cover;display:block}
+  .card h3{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:19px;margin:14px 0 2px}
+  .card p{font-size:14px;color:#8695a9;margin:0}
+  .rows{margin-top:18px}
+  .row{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .row .n{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:12.5px;color:var(--accent);width:26px;flex:0 0 26px}
+  .row .st{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:17px;flex:0 0 auto;min-width:118px}
+  .row .sd{font-size:13.5px;color:#8695a9;line-height:1.6}
+  .about p{font-size:15px;line-height:1.95;color:#b3c0d2;margin:18px 0 0;max-width:46ch}
+  footer{border-top:1px solid var(--line);padding:26px 22px 34px;display:flex;justify-content:space-between;
+    align-items:center;color:#63718a;font-size:13px;background:rgba(6,9,16,.94)}
+  footer .fb{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:16px;color:#c3cfe0}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.75,.2,1),transform 1.15s cubic-bezier(.2,.75,.2,1)}
+  .reveal.on{opacity:1;transform:none}
+  .capture .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .capture .lbl:after{transform:scaleX(1)!important;transition:none!important}
+  #fallback[hidden]{display:none!important}
+  #fallback{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:18px;background:radial-gradient(120% 80% at 50% 42%,#101d33 0%,#05070d 70%);text-align:center;padding:0 24px}
+  #fallback .fbword{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:clamp(64px,26vw,220px);line-height:1;letter-spacing:-2px}
+  #fallback p{font-size:15px;color:#9aa9bd;max-width:30ch;margin:0}
+  @media (min-width:820px){
+    header{padding:0 44px;height:72px}
+    section{padding:0 44px}
+    nav{gap:26px;font-size:14.5px}
+    .cards{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<div id="reveal"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="poster"></div>
+
+<header>
+  <div class="brand">حرير</div>
+  <nav><a href="#works">أعمال</a><a href="#services">خدمات</a><a href="#about">عن</a><a href="#contact">تواصل</a></nav>
+</header>
+
+<main>
+  <section id="loom" aria-label="حرير">
+    <h1 class="sr">حرير — استوديو ويب ثلاثي الأبعاد</h1>
+  </section>
+
+  <section class="band" id="works">
+    <div class="lbl reveal">أعمال</div>
+    <div class="cards">
+      <div class="card reveal"><div class="ph"><img src="work-1.png" alt=""></div><h3>معرض نور</h3><p>تجربة معرض رقمي</p></div>
+      <div class="card reveal"><div class="ph"><img src="work-3.png" alt="" style="object-position:center 22%"></div><h3>دار القلم</h3><p>موقع دار نشر</p></div>
+      <div class="card reveal"><div class="ph"><img src="work-2.png" alt="" style="object-position:center 40%"></div><h3>متحف ٣٦٠</h3><p>جولة ثلاثية الأبعاد</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="lbl reveal">خدمات</div>
+    <div class="rows">
+      <div class="row reveal"><div class="n">٠١</div><div class="st">تصميم التجربة</div><div class="sd">بنرسم رحلة الزائر قبل أول سطر كود.</div></div>
+      <div class="row reveal"><div class="n">٠٢</div><div class="st">بناء الويب 3D</div><div class="sd">مجسمات وحركة بتشتغل جوه المتصفح.</div></div>
+      <div class="row reveal"><div class="n">٠٣</div><div class="st">الأداء</div><div class="sd">بنخفّف الحمل لحد ما الصفحة تفتح بسرعة.</div></div>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="lbl reveal">عن حرير</div>
+    <p class="reveal">استوديو مصري بيهتم بالتفاصيل الصغيرة: الحرف، الحركة، والسرعة. بنبني كل صفحة كأنها قطعة واحدة.</p>
+  </section>
+
+  <footer id="contact">
+    <div class="fb">حرير</div>
+    <div>© ٢٠٢٦</div>
+    <div>القاهرة</div>
+  </footer>
+</main>
+
+<div id="fallback" hidden>
+  <div class="fbword">حرير</div>
+  <p>استوديو مصري بيشتغل على الشكل والحركة والكود.</p>
+</div>
+<div class="loomhint" id="hint"><b>اسحب الخيط</b><i></i></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const qs=new URLSearchParams(location.search);
+const CAPTURE=qs.has('capture');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+
+const canvas=document.getElementById('gl');
+const poster=document.getElementById('poster');
+const headerEl=document.querySelector('header');
+const hintEl=document.getElementById('hint');
+const revealEl=document.getElementById('reveal');
+const loom=document.getElementById('loom');
+const MOBILE=matchMedia('(max-width:720px)').matches;
+
+let renderer,scene,camera,mesh,uniforms,ready=false,openT=0;
+let pull=0,pullTarget=0,pullRow=-1,dragging=false,dragStart=null,spring=0;
+let lp=0;
+
+function makeMask(){
+  const w=MOBILE?900:1400;
+  const h=Math.round(w*(innerHeight/innerWidth));
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d');
+  x.fillStyle='#000'; x.fillRect(0,0,w,h);
+  x.fillStyle='#fff';
+  x.textAlign='center'; x.textBaseline='middle';
+  const probe=600;
+  x.font='900 '+probe+'px "Noto Kufi Arabic", sans-serif';
+  const w0=x.measureText('حرير').width||1;
+  const size=Math.round(probe*(w*1.02)/w0);
+  x.font='900 '+size+'px "Noto Kufi Arabic", sans-serif';
+  x.fillText('حرير', w/2, h*0.46);
+  const tex=new THREE.CanvasTexture(c);
+  tex.minFilter=THREE.LinearFilter; tex.magFilter=THREE.LinearFilter;
+  tex.generateMipmaps=false;
+  return tex;
+}
+
+function build(){
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+  renderer.setSize(innerWidth,innerHeight,false);
+  renderer.setClearColor(0x000000,0);
+  scene=new THREE.Scene();
+  camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+
+  const rows=MOBILE?96:140;
+  const base=new THREE.PlaneGeometry(1,1,MOBILE?160:256,1);
+  const geo=new THREE.InstancedBufferGeometry();
+  geo.index=base.index;
+  geo.attributes.position=base.attributes.position;
+  geo.attributes.uv=base.attributes.uv;
+  const aRow=new Float32Array(rows);
+  for(let i=0;i<rows;i++) aRow[i]=i;
+  geo.setAttribute('aRow',new THREE.InstancedBufferAttribute(aRow,1));
+  geo.instanceCount=rows;
+
+  uniforms={
+    uMask:{value:makeMask()},
+    uRows:{value:rows},
+    uPull:{value:0},
+    uPullRow:{value:rows*0.5},
+    uSweep:{value:0},
+    uOpen:{value:0},
+    uTime:{value:0}
+  };
+
+  const mat=new THREE.ShaderMaterial({
+    uniforms,transparent:true,depthWrite:false,
+    vertexShader:`
+      attribute float aRow;
+      uniform float uRows,uPull,uPullRow,uOpen;
+      varying vec2 vMask; varying float vRow; varying float vNear;
+      void main(){
+        float u=uv.x;
+        float v=(aRow+0.5)/uRows+(uv.y-0.5)/uRows;
+        float d=aRow-uPullRow;
+        float hit=1.0-step(0.5,abs(d));
+        float near=exp(-d*d/28.0);
+        float shift=uPull*mix(0.20*near,1.0,hit);
+        vMask=vec2(u-shift,v);
+        vRow=aRow; vNear=near;
+        float openShift=uOpen*((aRow-uRows*0.5)/uRows)*1.55;
+        vec2 p=vec2(u*2.0-1.0,(v+openShift)*2.0-1.0);
+        gl_Position=vec4(p,0.0,1.0);
+      }`,
+    fragmentShader:`
+      uniform sampler2D uMask; uniform float uSweep,uPull,uOpen;
+      varying vec2 vMask; varying float vRow; varying float vNear;
+      void main(){
+        if(vMask.x<0.0||vMask.x>1.0||vMask.y<0.0||vMask.y>1.0) discard;
+        float m=texture2D(uMask,vMask).r;
+        vec3 letter=vec3(0.90,0.945,1.0);
+        vec3 ground=vec3(0.075,0.105,0.155);
+        vec3 col=mix(ground,letter,smoothstep(0.34,0.62,m));
+        float hi=pow(0.5+0.5*sin(vMask.x*26.0+vRow*0.35),3.0);
+        col+=hi*0.035*vec3(0.55,0.75,1.0)*(0.3+m);
+        float sweep=exp(-pow((vMask.x-uSweep)*5.2,2.0));
+        col+=sweep*0.17*mix(vec3(0.32,0.62,1.0),vec3(1.0,0.88,0.74),vMask.y);
+        col+=vNear*uPull*0.30;
+        gl_FragColor=vec4(col,1.0-uOpen);
+      }`
+  });
+  mesh=new THREE.Mesh(geo,mat);
+  mesh.frustumCulled=false;
+  scene.add(mesh);
+  ready=true;
+  poster.classList.add('gone');
+}
+
+function readLoom(){
+  const max=Math.max(1,loom.offsetHeight-innerHeight);
+  lp=clamp(window.scrollY/max,0,1);
+}
+
+function apply(){
+  if(!ready) return;
+  const push=smooth(0.30,0.72,lp);
+  const openScroll=smooth(0.74,0.97,lp);
+  openT=Math.max(openT*0.92,openScroll);
+  uniforms.uSweep.value=REDUCE?0.45:smooth(0.0,0.34,lp);
+  uniforms.uOpen.value=Math.max(openT,pull>0.85?(pull-0.85)/0.15:0);
+  uniforms.uPull.value=pull;
+  if(pullRow>=0) uniforms.uPullRow.value=pullRow;
+  const s=1+push*0.75;
+  mesh.scale.set(s,s,1);
+  mesh.position.y=-push*0.18;
+  const ro=clamp((uniforms.uOpen.value-0.12)/0.62,0,1);
+  revealEl.style.opacity=String(ro);
+  revealEl.style.transform='scale('+(1.08-ro*0.08).toFixed(4)+') translateY('+((1-ro)*1.5).toFixed(2)+'%)';
+  hintEl.style.opacity=String(clamp(1-lp*3,0,1)*(pull>0.02?0:1));
+  headerEl.classList.toggle('small',window.scrollY>40);
+}
+
+let lastT=performance.now();
+function loop(){
+  requestAnimationFrame(loop);
+  if(!ready) return;
+  const nowT=performance.now(); watchFrame(nowT-lastT); lastT=nowT;
+  if(!REDUCE) uniforms.uTime.value+=0.016;
+  if(!dragging){
+    if(spring>0){ pull+=(pullTarget-pull)*0.22; if(Math.abs(pullTarget-pull)<0.004){pull=pullTarget;spring=0;} }
+    else pull+=(pullTarget-pull)*0.18;
+  }
+  readLoom(); apply();
+  renderer.render(scene,camera);
+}
+
+// ---- pull interaction ----
+function rowFromY(y){ return clamp((1-y/innerHeight)*uniforms.uRows.value,0,uniforms.uRows.value-1); }
+canvas.addEventListener('pointerdown',(e)=>{
+  dragging=true; dragStart={x:e.clientX,y:e.clientY};
+  pullRow=rowFromY(e.clientY);
+  canvas.setPointerCapture?.(e.pointerId);
+});
+canvas.addEventListener('pointermove',(e)=>{
+  if(!dragging||!dragStart) return;
+  const dx=Math.abs(e.clientX-dragStart.x);
+  const dy=Math.abs(e.clientY-dragStart.y);
+  pull=clamp(Math.max(dx/dragStart.x,0)*0.0+dx/(innerWidth*0.55),0,1);
+  pullRow=rowFromY(dragStart.y)*(1-clamp(dy/(innerHeight*0.4),0,1)*0.15);
+});
+function endDrag(){
+  if(!dragging) return;
+  dragging=false;
+  if(pull<0.30){ pullTarget=0; spring=1; }
+  else { pullTarget=1; spring=0; }
+  dragStart=null;
+}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('pointerleave',endDrag);
+
+window.addEventListener('resize',()=>{
+  if(!ready) return;
+  renderer.setSize(innerWidth,innerHeight,false);
+  uniforms.uMask.value.dispose();
+  uniforms.uMask.value=makeMask();
+  apply();
+});
+
+function showFallback(){
+  poster.classList.add('gone');
+  canvas.style.display='none';
+  hintEl.style.display='none';
+  document.getElementById('fallback').hidden=false;
+}
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ftAcc=0,ftN=0,degrade=0;
+function watchFrame(dt){
+  ftAcc+=dt; ftN++;
+  if(ftN<45) return;
+  const avg=ftAcc/ftN; ftAcc=0; ftN=0;
+  if(avg>18 && degrade<2){
+    degrade++;
+    if(degrade===1) renderer.setPixelRatio(1.0);
+    else if(uniforms){ uniforms.uRows.value=Math.round(uniforms.uRows.value*0.65); }
+  }
+}
+
+async function start(){
+  if(!window.WebGLRenderingContext){ showFallback(); return; }
+  try{ await document.fonts.load('900 400px "Noto Kufi Arabic"'); await document.fonts.ready; }catch(e){}
+  try{ build(); }catch(err){ showFallback(); return; }
+  readLoom(); apply(); renderer.render(scene,camera); loop();
+}
+if(CAPTURE){document.documentElement.classList.add('capture');document.body.classList.add('capture');start();}
+else if('requestIdleCallback' in window){requestIdleCallback(start,{timeout:1200});}
+else setTimeout(start,120);
+
+const io=new IntersectionObserver((es)=>{for(const e of es) if(e.isIntersecting) e.target.classList.add('on');},{threshold:0.22});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+window.__page={
+  isReady:()=>ready,
+  setScroll(v){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    window.scrollTo(0,Math.round(max*clamp(v,0,1)));
+    readLoom(); openT=smooth(0.74,0.97,lp); apply();
+    if(ready) renderer.render(scene,camera);
+  },
+  setPull(v,row){
+    pull=clamp(v,0,1); pullTarget=pull;
+    if(row!=null) pullRow=row;
+    apply(); if(ready) renderer.render(scene,camera);
+  },
+  revealAll(){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));}
+};
+</script>
+</body>
+</html>
